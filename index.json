@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "name": "Moorage official templates",
+  "templates": [
+    {
+      "id": "actual-budget",
+      "files": {
+        "template": "actual-budget/template.yaml",
+        "compose": "actual-budget/compose.yaml"
+      }
+    },
+    {
+      "id": "caddy",
+      "files": {
+        "template": "caddy/template.yaml",
+        "compose": "caddy/compose.yaml"
+      }
+    },
+    {
+      "id": "gitea",
+      "files": {
+        "template": "gitea/template.yaml",
+        "compose": "gitea/compose.yaml"
+      }
+    },
+    {
+      "id": "mariadb",
+      "files": {
+        "template": "mariadb/template.yaml",
+        "compose": "mariadb/compose.yaml",
+        "env": "mariadb/.env"
+      }
+    },
+    {
+      "id": "postgres",
+      "files": {
+        "template": "postgres/template.yaml",
+        "compose": "postgres/compose.yaml",
+        "env": "postgres/.env"
+      }
+    },
+    {
+      "id": "valkey",
+      "files": {
+        "template": "valkey/template.yaml",
+        "compose": "valkey/compose.yaml",
+        "env": "valkey/.env"
+      }
+    },
+    {
+      "id": "vaultwarden",
+      "files": {
+        "template": "vaultwarden/template.yaml",
+        "compose": "vaultwarden/compose.yaml",
+        "env": "vaultwarden/.env"
+      }
+    },
+    {
+      "id": "whoami",
+      "files": {
+        "template": "whoami/template.yaml",
+        "compose": "whoami/compose.yaml"
+      }
+    }
+  ]
+}

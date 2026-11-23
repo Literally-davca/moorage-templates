@@ -1,0 +1,23 @@
+id: gitea
+name: Gitea
+version: "1.22"
+description: Self-hosted lightweight Git service (rootless image with SQLite).
+category: Development
+website: https://about.gitea.com
+notes: |
+  Open ${APP_URL} after the first start to finish the initial setup wizard.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:3000
+    required: true
+  - name: HTTP_PORT
+    label: HTTP port
+    default: "3000"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: SSH_PORT
+    label: SSH port
+    default: "2222"
+    required: true
+    pattern: "[0-9]{1,5}"

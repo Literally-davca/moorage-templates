@@ -1,0 +1,19 @@
+id: caddy
+name: Caddy
+version: "2"
+description: Automatic HTTPS web server and reverse proxy.
+category: Networking
+website: https://caddyserver.com
+notes: |
+  Place your Caddyfile in ./Caddyfile inside the stack folder before deploying.
+variables:
+  - name: HTTP_PORT
+    label: HTTP port
+    default: "80"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: HTTPS_PORT
+    label: HTTPS port
+    default: "443"
+    required: true
+    pattern: "[0-9]{1,5}"

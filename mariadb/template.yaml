@@ -1,0 +1,34 @@
+id: mariadb
+name: MariaDB
+version: "11"
+description: Open-source relational database server (MariaDB 11) with secrets stored in .env.
+category: Databases
+website: https://mariadb.org
+notes: |
+  Listening on 127.0.0.1:${PORT}. Root and application passwords are stored in the stack's .env file.
+variables:
+  - name: ROOT_PASSWORD
+    label: Root password
+    secret: true
+    generate: password
+    required: true
+  - name: DB_NAME
+    label: Database name
+    default: app
+    required: true
+    pattern: "[a-z_][a-z0-9_]{0,62}"
+  - name: DB_USER
+    label: Username
+    default: app
+    required: true
+    pattern: "[a-z_][a-z0-9_]{0,62}"
+  - name: DB_PASSWORD
+    label: User password
+    secret: true
+    generate: password
+    required: true
+  - name: PORT
+    label: Host port
+    default: "3306"
+    required: true
+    pattern: "[0-9]{1,5}"

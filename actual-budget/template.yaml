@@ -1,0 +1,18 @@
+id: actual-budget
+name: Actual Budget
+version: "1"
+description: Local-first personal finance and budgeting app.
+category: Productivity
+website: https://actualbudget.org
+notes: |
+  Open ${APP_URL} to create your budget or sync across devices.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:5006
+    required: true
+  - name: PORT
+    label: Host port
+    default: "5006"
+    required: true
+    pattern: "[0-9]{1,5}"

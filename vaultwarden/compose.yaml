@@ -1,0 +1,16 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${DOMAIN}
+    environment:
+      DOMAIN: ${DOMAIN}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+    ports:
+      - "127.0.0.1:${PORT}:80"
+    volumes:
+      - vw-data:/data
+
+volumes:
+  vw-data:

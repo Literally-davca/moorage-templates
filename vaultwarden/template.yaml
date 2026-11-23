@@ -1,0 +1,25 @@
+id: vaultwarden
+name: Vaultwarden
+version: "1"
+description: Unofficial Bitwarden-compatible password manager server written in Rust.
+category: Security
+website: https://github.com/dani-garcia/vaultwarden
+notes: |
+  Bitwarden clients require HTTPS in production; place Vaultwarden behind a reverse proxy and set DOMAIN accordingly.
+  The admin token is stored in the stack's .env file (ADMIN_TOKEN).
+variables:
+  - name: DOMAIN
+    label: Public URL
+    default: https://vault.example.com
+    required: true
+  - name: VW_ADMIN_TOKEN
+    label: Admin token
+    description: Token for the /admin panel (stored in .env).
+    secret: true
+    generate: hex32
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8085"
+    required: true
+    pattern: "[0-9]{1,5}"

@@ -1,0 +1,13 @@
+services:
+  actual:
+    image: actualbudget/actual-server:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    ports:
+      - "${PORT}:5006"
+    volumes:
+      - actual-data:/data
+
+volumes:
+  actual-data:
