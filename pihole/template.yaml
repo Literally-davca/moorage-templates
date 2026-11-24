@@ -1,0 +1,29 @@
+id: pihole
+name: Pi-hole
+version: "1"
+description: Network-wide DNS ad and tracker blocker with a web dashboard.
+category: Networking
+website: https://pi-hole.net
+notes: |
+  Admin UI is on port ${WEB_PORT}/admin (password in .env as WEBPASSWORD).
+  If systemd-resolved occupies port 53 on the host, disable its stub listener first.
+variables:
+  - name: WEB_PORT
+    label: Web UI port
+    default: "8053"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: DNS_PORT
+    label: DNS port
+    default: "53"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: GEN_WEBPASSWORD
+    label: Web admin password
+    secret: true
+    generate: password
+    required: true

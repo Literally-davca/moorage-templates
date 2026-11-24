@@ -1,0 +1,37 @@
+id: seafile
+name: Seafile
+version: "1"
+description: Fast and lightweight file sync and share server with desktop and mobile clients.
+category: Storage
+website: https://www.seafile.com
+notes: |
+  Open http://${DOMAIN}:${PORT} and sign in with ${ADMIN_EMAIL} (ADMIN_PASSWORD in .env).
+variables:
+  - name: DOMAIN
+    label: Hostname or domain
+    default: localhost
+    required: true
+    pattern: "[A-Za-z0-9.-]{1,253}"
+  - name: PORT
+    label: Host HTTP port
+    default: "8082"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: ADMIN_EMAIL
+    label: Admin e-mail
+    default: admin@example.com
+    required: true
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: GEN_ADMIN_PASSWORD
+    label: Admin password
+    secret: true
+    generate: password
+    required: true
+  - name: GEN_DB_ROOT_PASSWORD
+    label: MariaDB root password
+    secret: true
+    generate: password
+    required: true

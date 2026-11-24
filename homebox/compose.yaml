@@ -1,0 +1,17 @@
+services:
+  homebox:
+    image: ghcr.io/sysadminsmedia/homebox:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      TZ: ${TZ}
+      HBOX_LOG_LEVEL: info
+      HBOX_WEB_MAX_UPLOAD_SIZE: "10"
+    ports:
+      - "127.0.0.1:${PORT}:7745"
+    volumes:
+      - homebox-data:/data
+
+volumes:
+  homebox-data:

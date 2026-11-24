@@ -1,0 +1,28 @@
+id: authentik
+name: Authentik
+version: "1"
+description: Identity provider for OIDC, SAML and forward-auth single sign-on.
+category: Security
+website: https://goauthentik.io
+notes: |
+  After startup (~1 minute), open ${APP_URL}/if/flow/initial-setup/ (including the trailing slash) to create the akadmin account.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:9000
+    required: true
+  - name: PORT
+    label: Host HTTP port
+    default: "9000"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: GEN_SECRET_KEY
+    label: Authentik secret key
+    secret: true
+    generate: password
+    required: true
+  - name: GEN_DB_PASSWORD
+    label: Database password
+    secret: true
+    generate: password
+    required: true

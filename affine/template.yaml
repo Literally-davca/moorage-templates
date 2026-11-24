@@ -1,0 +1,23 @@
+id: affine
+name: AFFiNE
+version: "1"
+description: All-in-one workspace combining Notion-like docs and an infinite whiteboard canvas.
+category: Productivity
+website: https://affine.pro
+notes: |
+  Open ${APP_URL} once the migration container completes on first boot.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:3010
+    required: true
+  - name: PORT
+    label: Host port
+    default: "3010"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: GEN_DB_PASSWORD
+    label: Database password
+    secret: true
+    generate: password
+    required: true

@@ -1,0 +1,37 @@
+services:
+  garage-init:
+    image: alpine:3.21
+    restart: "no"
+    environment:
+      RPC_SECRET: ${RPC_SECRET}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+    command:
+      - sh
+      - -c
+      - |
+        if [ ! -f /etc/garage/garage.toml ]; then
+          printf 'metadata_dir = "/var/lib/garage/meta"\ndata_dir = "/var/lib/garage/data"\ndb_engine = "sqlite"\nreplication_factor = 1\nrpc_bind_addr = "[::]:3901"\nrpc_public_addr = "127.0.0.1:3901"\nrpc_secret = "%s"\n\n[s3_api]\ns3_region = "garage"\napi_bind_addr = "[::]:3900"\n\n[admin]\napi_bind_addr = "[::]:3903"\nadmin_token = "%s"\n' "$$RPC_SECRET" "$$ADMIN_TOKEN" > /etc/garage/garage.toml
+          chmod 600 /etc/garage/garage.toml
+        fi
+    volumes:
+      - garage-etc:/etc/garage
+
+  garage:
+    image: dxflrs/garage:v1.0.1
+    restart: unless-stopped
+    command: ["/garage", "-c", "/etc/garage/garage.toml", "server"]
+    ports:
+      - "127.0.0.1:${S3_PORT}:3900"
+      - "127.0.0.1:${ADMIN_PORT}:3903"
+    volumes:
+      - garage-etc:/etc/garage:ro
+      - garage-meta:/var/lib/garage/meta
+      - garage-data:/var/lib/garage/data
+    depends_on:
+      garage-init:
+        condition: service_completed_successfully
+
+volumes:
+  garage-etc:
+  garage-meta:
+  garage-data:

@@ -1,0 +1,20 @@
+services:
+  wg-easy:
+    image: ghcr.io/wg-easy/wg-easy:15
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${WEB_PORT}
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.src_valid_mark=1
+    ports:
+      - "${WG_PORT}:51820/udp"
+      - "127.0.0.1:${WEB_PORT}:51821/tcp"
+    volumes:
+      - wg-easy-data:/etc/wireguard
+
+volumes:
+  wg-easy-data:

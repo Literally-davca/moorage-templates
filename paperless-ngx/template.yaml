@@ -1,0 +1,42 @@
+id: paperless-ngx
+name: Paperless-ngx
+version: "1"
+description: Document management system that scans, indexes and archives PDFs and receipts with OCR.
+category: Productivity
+website: https://docs.paperless-ngx.com
+notes: |
+  Open ${APP_URL} and sign in as ${ADMIN_USER} (password is in .env as ADMIN_PASSWORD).
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8010
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8010"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: ADMIN_USER
+    label: Admin username
+    default: admin
+    required: true
+    pattern: "[A-Za-z0-9_.-]{1,64}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: GEN_ADMIN_PASSWORD
+    label: Admin password
+    secret: true
+    generate: password
+    required: true
+  - name: GEN_SECRET_KEY
+    label: Secret key
+    secret: true
+    generate: password
+    required: true
+  - name: GEN_DB_PASSWORD
+    label: Database password
+    secret: true
+    generate: password
+    required: true

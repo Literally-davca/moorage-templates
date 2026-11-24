@@ -1,0 +1,39 @@
+services:
+  seafile:
+    image: seafileltd/seafile-mc:11.0-latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://${DOMAIN}:${PORT}
+    environment:
+      DB_HOST: db
+      DB_ROOT_PASSWD: ${DB_ROOT_PASSWORD}
+      TIME_ZONE: ${TZ}
+      SEAFILE_ADMIN_EMAIL: ${ADMIN_EMAIL}
+      SEAFILE_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      SEAFILE_SERVER_LETSENCRYPT: "false"
+      SEAFILE_SERVER_HOSTNAME: ${DOMAIN}
+    ports:
+      - "${PORT}:80"
+    volumes:
+      - seafile-data:/shared
+    depends_on:
+      - db
+      - memcached
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_LOG_CONSOLE: "true"
+    volumes:
+      - seafile-mysql:/var/lib/mysql
+
+  memcached:
+    image: memcached:1.6-alpine
+    restart: unless-stopped
+    entrypoint: ["memcached", "-m", "256"]
+
+volumes:
+  seafile-data:
+  seafile-mysql:

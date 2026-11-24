@@ -1,0 +1,24 @@
+id: traefik
+name: Traefik Proxy
+version: "1"
+description: Cloud-native reverse proxy with automatic Let's Encrypt HTTPS and an isolated Docker socket proxy.
+category: Networking
+website: https://traefik.io
+notes: |
+  Attach web stacks to the external network created here (or label services with traefik.enable=true).
+  Docker socket access is isolated via read-only docker-socket-proxy.
+variables:
+  - name: ACME_EMAIL
+    label: Let's Encrypt e-mail
+    default: admin@example.com
+    required: true
+  - name: HTTP_PORT
+    label: HTTP port
+    default: "80"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: HTTPS_PORT
+    label: HTTPS port
+    default: "443"
+    required: true
+    pattern: "[0-9]{1,5}"

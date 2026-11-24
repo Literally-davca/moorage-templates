@@ -1,0 +1,18 @@
+id: it-tools
+name: IT-Tools
+version: "1"
+description: Handy collection of 80+ browser-side tools for developers and sysadmins (JWT, cron, CIDR, hashes, diff).
+category: Utilities
+website: https://it-tools.tech
+notes: |
+  Open ${APP_URL} – all tools run locally in your browser.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8095
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8095"
+    required: true
+    pattern: "[0-9]{1,5}"

@@ -1,0 +1,8 @@
+services:
+  it-tools:
+    image: corentinth/it-tools:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    ports:
+      - "127.0.0.1:${PORT}:80"

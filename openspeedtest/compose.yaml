@@ -1,0 +1,8 @@
+services:
+  openspeedtest:
+    image: openspeedtest/latest:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    ports:
+      - "${PORT}:3000"

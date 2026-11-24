@@ -1,0 +1,17 @@
+services:
+  pocket-id:
+    image: ghcr.io/pocket-id/pocket-id:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      APP_URL: ${APP_URL}
+      TRUST_PROXY: "true"
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+    ports:
+      - "127.0.0.1:${PORT}:1411"
+    volumes:
+      - pocket-id-data:/app/data
+
+volumes:
+  pocket-id-data:

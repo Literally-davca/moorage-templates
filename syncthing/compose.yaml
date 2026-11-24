@@ -1,0 +1,19 @@
+services:
+  syncthing:
+    image: syncthing/syncthing:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${GUI_PORT}
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:${GUI_PORT}:8384"
+      - "${SYNC_PORT}:22000/tcp"
+      - "${SYNC_PORT}:22000/udp"
+    volumes:
+      - syncthing-data:/var/syncthing
+
+volumes:
+  syncthing-data:

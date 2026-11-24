@@ -1,0 +1,18 @@
+id: navidrome
+name: Navidrome
+version: "1"
+description: Lightweight music server and streamer compatible with Subsonic mobile clients.
+category: Media
+website: https://www.navidrome.org
+notes: |
+  Open ${APP_URL} to create the admin user. Point the /music mount at your music directory on the host if desired.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:4533
+    required: true
+  - name: PORT
+    label: Host port
+    default: "4533"
+    required: true
+    pattern: "[0-9]{1,5}"

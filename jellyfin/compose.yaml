@@ -1,0 +1,20 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      TZ: ${TZ}
+      JELLYFIN_PublishedServerUrl: ${APP_URL}
+    ports:
+      - "${PORT}:8096"
+    volumes:
+      - jellyfin-config:/config
+      - jellyfin-cache:/cache
+      - jellyfin-media:/media
+
+volumes:
+  jellyfin-config:
+  jellyfin-cache:
+  jellyfin-media:

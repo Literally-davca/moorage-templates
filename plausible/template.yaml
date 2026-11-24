@@ -1,0 +1,33 @@
+id: plausible
+name: Plausible CE
+version: "1"
+description: Cookie-free, open-source web analytics powered by PostgreSQL and ClickHouse (recommended for VPS).
+category: Analytics
+website: https://plausible.io
+notes: |
+  Open ${APP_URL} once database migrations finish on first start (~30 seconds) to create your admin user.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: https://analytics.example.com
+    required: true
+  - name: PORT
+    label: Host port (127.0.0.1)
+    default: "8000"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: GEN_SECRET_A
+    label: Secret key seed A
+    secret: true
+    generate: hex32
+    required: true
+  - name: GEN_SECRET_B
+    label: Secret key seed B
+    secret: true
+    generate: hex32
+    required: true
+  - name: GEN_DB_PASSWORD
+    label: PostgreSQL password
+    secret: true
+    generate: password
+    required: true

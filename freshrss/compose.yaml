@@ -1,0 +1,18 @@
+services:
+  freshrss:
+    image: freshrss/freshrss:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      TZ: ${TZ}
+      CRON_MIN: "1,31"
+    ports:
+      - "127.0.0.1:${PORT}:80"
+    volumes:
+      - freshrss-data:/var/www/FreshRSS/data
+      - freshrss-extensions:/var/www/FreshRSS/extensions
+
+volumes:
+  freshrss-data:
+  freshrss-extensions:

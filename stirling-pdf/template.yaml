@@ -1,0 +1,18 @@
+id: stirling-pdf
+name: Stirling-PDF
+version: "1"
+description: Local web-based PDF toolkit to merge, split, compress, sign and convert documents.
+category: Utilities
+website: https://stirlingpdf.io
+notes: |
+  Open ${APP_URL}. Set DOCKER_ENABLE_SECURITY=true if exposing outside a private network.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8084
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8084"
+    required: true
+    pattern: "[0-9]{1,5}"

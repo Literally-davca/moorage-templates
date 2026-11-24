@@ -1,0 +1,20 @@
+id: wg-easy
+name: wg-easy (WireGuard)
+version: "1"
+description: All-in-one WireGuard VPN server with a web UI and QR code client provisioning.
+category: Networking
+website: https://github.com/wg-easy/wg-easy
+notes: |
+  Open 127.0.0.1:${WEB_PORT} to complete the initial admin wizard and generate WireGuard peer configs.
+  Forward UDP port ${WG_PORT} on your router/firewall to this host.
+variables:
+  - name: WG_PORT
+    label: WireGuard UDP port
+    default: "51820"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: WEB_PORT
+    label: Web UI port (127.0.0.1)
+    default: "51821"
+    required: true
+    pattern: "[0-9]{1,5}"

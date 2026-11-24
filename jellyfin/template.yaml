@@ -1,0 +1,22 @@
+id: jellyfin
+name: Jellyfin
+version: "1"
+description: Free software media system for streaming movies, shows and music to any device.
+category: Media
+website: https://jellyfin.org
+notes: |
+  Open ${APP_URL} to finish setup. Replace jellyfin-media volume with a host path if your media lives on disk.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8096
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8096"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

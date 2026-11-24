@@ -1,0 +1,18 @@
+services:
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      DOCKER_ENABLE_SECURITY: "false"
+      LANGS: en_GB
+    ports:
+      - "127.0.0.1:${PORT}:8080"
+    volumes:
+      - stirling-configs:/configs
+      - stirling-logs:/logs
+
+volumes:
+  stirling-configs:
+  stirling-logs:

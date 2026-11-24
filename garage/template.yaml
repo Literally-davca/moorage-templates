@@ -1,0 +1,38 @@
+id: garage
+name: Garage S3
+version: "1"
+description: Lightweight S3-compatible object storage written in Rust – ideal target for Restic backups.
+category: Storage
+website: https://garagehq.deuxfleurs.fr
+notes: |
+  S3 API listens on 127.0.0.1:${S3_PORT}; Admin API on 127.0.0.1:${ADMIN_PORT} (token in .env).
+  After first start, assign node layout and create a bucket with:
+    docker compose exec garage /garage -c /etc/garage/garage.toml status
+    docker compose exec garage /garage -c /etc/garage/garage.toml layout assign -z dc1 -c 10G <node_id>
+    docker compose exec garage /garage -c /etc/garage/garage.toml layout apply --version 1
+variables:
+  - name: S3_PORT
+    label: S3 API port (127.0.0.1)
+    default: "3900"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: ADMIN_PORT
+    label: Admin API port (127.0.0.1)
+    default: "3903"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: GEN_RPC_A
+    label: RPC secret seed A
+    secret: true
+    generate: hex32
+    required: true
+  - name: GEN_RPC_B
+    label: RPC secret seed B
+    secret: true
+    generate: hex32
+    required: true
+  - name: GEN_ADMIN_TOKEN
+    label: Admin API token
+    secret: true
+    generate: password
+    required: true

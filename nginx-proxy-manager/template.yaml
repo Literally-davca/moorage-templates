@@ -1,0 +1,24 @@
+id: nginx-proxy-manager
+name: Nginx Proxy Manager
+version: "1"
+description: Reverse proxy and Let's Encrypt certificate manager with an easy web interface.
+category: Networking
+website: https://nginxproxymanager.com
+notes: |
+  Admin UI listens on 127.0.0.1:${ADMIN_PORT}. Complete the initial admin account setup immediately on first visit.
+variables:
+  - name: HTTP_PORT
+    label: HTTP port
+    default: "80"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: HTTPS_PORT
+    label: HTTPS port
+    default: "443"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: ADMIN_PORT
+    label: Admin UI port (127.0.0.1)
+    default: "81"
+    required: true
+    pattern: "[0-9]{1,5}"

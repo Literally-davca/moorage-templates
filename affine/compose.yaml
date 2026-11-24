@@ -1,0 +1,55 @@
+services:
+  affine:
+    image: ghcr.io/toeverything/affine:stable
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      REDIS_SERVER_HOST: redis
+      DATABASE_URL: postgresql://affine:${DB_PASSWORD}@postgres:5432/affine
+      AFFINE_SERVER_EXTERNAL_URL: ${APP_URL}
+    ports:
+      - "127.0.0.1:${PORT}:3010"
+    volumes:
+      - affine-storage:/root/.affine/storage
+      - affine-config:/root/.affine/config
+    depends_on:
+      affine-migration:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_started
+      redis:
+        condition: service_started
+
+  affine-migration:
+    image: ghcr.io/toeverything/affine:stable
+    restart: "no"
+    command: ["sh", "-c", "node ./scripts/self-host-predeploy.js"]
+    environment:
+      REDIS_SERVER_HOST: redis
+      DATABASE_URL: postgresql://affine:${DB_PASSWORD}@postgres:5432/affine
+    volumes:
+      - affine-storage:/root/.affine/storage
+      - affine-config:/root/.affine/config
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: affine
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: affine
+    volumes:
+      - affine-pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+
+volumes:
+  affine-storage:
+  affine-config:
+  affine-pgdata:

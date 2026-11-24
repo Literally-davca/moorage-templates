@@ -1,0 +1,37 @@
+id: authelia
+name: Authelia
+version: "1"
+description: Fast Go authentication and 2FA portal for reverse proxies (Traefik, Caddy, Nginx).
+category: Security
+website: https://www.authelia.com
+notes: |
+  Authelia generates a starter configuration in the authelia-config volume; edit configuration.yml for your domain and users.
+variables:
+  - name: APP_URL
+    label: Public HTTPS URL
+    default: https://auth.example.com
+    required: true
+  - name: PORT
+    label: Host port (127.0.0.1)
+    default: "9091"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: GEN_JWT_SECRET
+    label: JWT secret
+    secret: true
+    generate: password
+    required: true
+  - name: GEN_SESSION_SECRET
+    label: Session secret
+    secret: true
+    generate: password
+    required: true
+  - name: GEN_STORAGE_KEY
+    label: Storage encryption key
+    secret: true
+    generate: password
+    required: true

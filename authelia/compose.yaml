@@ -1,0 +1,27 @@
+services:
+  authelia:
+    image: authelia/authelia:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      TZ: ${TZ}
+      AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET: ${JWT_SECRET}
+      AUTHELIA_SESSION_SECRET: ${SESSION_SECRET}
+      AUTHELIA_STORAGE_ENCRYPTION_KEY: ${STORAGE_KEY}
+    ports:
+      - "127.0.0.1:${PORT}:9091"
+    volumes:
+      - authelia-config:/config
+    depends_on:
+      - redis
+
+  redis:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    volumes:
+      - authelia-redis:/data
+
+volumes:
+  authelia-config:
+  authelia-redis:

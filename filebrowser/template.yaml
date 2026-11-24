@@ -1,0 +1,18 @@
+id: filebrowser
+name: File Browser
+version: "1"
+description: Clean web file manager with user accounts and shareable links over a volume or folder.
+category: Storage
+website: https://filebrowser.org
+notes: |
+  On first start, File Browser prints the generated initial admin password in the container logs.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8086
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8086"
+    required: true
+    pattern: "[0-9]{1,5}"

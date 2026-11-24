@@ -1,0 +1,23 @@
+id: searxng
+name: SearXNG
+version: "1"
+description: Privacy-respecting metasearch engine aggregating results without tracking or profiling.
+category: Privacy
+website: https://docs.searxng.org
+notes: |
+  Open ${APP_URL} to search privately. Settings live in the searxng-etc volume.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8092
+    required: true
+  - name: PORT
+    label: Host port (127.0.0.1)
+    default: "8092"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: GEN_SECRET
+    label: SearXNG secret
+    secret: true
+    generate: hex32
+    required: true

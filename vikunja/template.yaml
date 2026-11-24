@@ -1,0 +1,23 @@
+id: vikunja
+name: Vikunja
+version: "1"
+description: Open-source to-do app with lists, Kanban boards, Gantt charts and CalDAV sync.
+category: Productivity
+website: https://vikunja.io
+notes: |
+  Open ${APP_URL} and register the first user account.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:3456
+    required: true
+  - name: PORT
+    label: Host port
+    default: "3456"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: GEN_JWT_SECRET
+    label: JWT secret
+    secret: true
+    generate: hex32
+    required: true

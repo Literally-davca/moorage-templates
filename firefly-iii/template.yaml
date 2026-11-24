@@ -1,0 +1,37 @@
+id: firefly-iii
+name: Firefly III
+version: "1"
+description: Personal finances manager with double-entry bookkeeping, budgets and recurring transactions.
+category: Finance
+website: https://www.firefly-iii.org
+notes: |
+  Open ${APP_URL} and register the owner account on first launch.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8088
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8088"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: GEN_APP_KEY
+    label: Application key (32 chars)
+    secret: true
+    generate: hex32
+    required: true
+  - name: GEN_CRON_TOKEN
+    label: Cron token (32 chars)
+    secret: true
+    generate: hex32
+    required: true
+  - name: GEN_DB_PASSWORD
+    label: Database password
+    secret: true
+    generate: password
+    required: true

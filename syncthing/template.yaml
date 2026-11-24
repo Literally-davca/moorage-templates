@@ -1,0 +1,23 @@
+id: syncthing
+name: Syncthing
+version: "1"
+description: Continuous peer-to-peer file synchronization across devices without a central cloud.
+category: Storage
+website: https://syncthing.net
+notes: |
+  Web GUI listens on 127.0.0.1:${GUI_PORT} (expose via reverse proxy or Tailscale, then set a GUI password immediately).
+variables:
+  - name: GUI_PORT
+    label: Web UI port (127.0.0.1)
+    default: "8384"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: SYNC_PORT
+    label: Sync port (TCP/UDP)
+    default: "22000"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

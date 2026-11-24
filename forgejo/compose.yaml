@@ -1,0 +1,20 @@
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:10
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      FORGEJO__server__DOMAIN: ${DOMAIN}
+      FORGEJO__server__ROOT_URL: ${APP_URL}
+      FORGEJO__server__SSH_PORT: "${SSH_PORT}"
+    ports:
+      - "${HTTP_PORT}:3000"
+      - "${SSH_PORT}:22"
+    volumes:
+      - forgejo-data:/data
+
+volumes:
+  forgejo-data:

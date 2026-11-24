@@ -1,0 +1,26 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      SEARXNG_BASE_URL: ${APP_URL}
+      SEARXNG_SECRET: ${SEARXNG_SECRET}
+      SEARXNG_VALKEY_URL: valkey://redis:6379/0
+    ports:
+      - "127.0.0.1:${PORT}:8080"
+    volumes:
+      - searxng-etc:/etc/searxng
+    depends_on:
+      - redis
+
+  redis:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    volumes:
+      - searxng-valkey:/data
+
+volumes:
+  searxng-etc:
+  searxng-valkey:

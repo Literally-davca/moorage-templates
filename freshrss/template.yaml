@@ -1,0 +1,22 @@
+id: freshrss
+name: FreshRSS
+version: "1"
+description: Fast, lightweight RSS and Atom feed aggregator that runs well on small hardware.
+category: Reading
+website: https://freshrss.org
+notes: |
+  Open ${APP_URL} and choose SQLite during the web setup for a zero-dependency deployment.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8087
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8087"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

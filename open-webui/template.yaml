@@ -1,0 +1,23 @@
+id: open-webui
+name: Open WebUI
+version: "1"
+description: Self-hosted AI chat interface for OpenAI-compatible APIs and remote Ollama servers.
+category: AI
+website: https://openwebui.com
+notes: |
+  Open ${APP_URL} – the first registered user becomes the admin, where you can connect API keys or Ollama URLs.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:3080
+    required: true
+  - name: PORT
+    label: Host port (127.0.0.1)
+    default: "3080"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: GEN_SECRET_KEY
+    label: Session secret key
+    secret: true
+    generate: hex32
+    required: true

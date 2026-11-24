@@ -10,6 +10,30 @@
       }
     },
     {
+      "id": "affine",
+      "files": {
+        "template": "affine/template.yaml",
+        "compose": "affine/compose.yaml",
+        "env": "affine/.env"
+      }
+    },
+    {
+      "id": "authelia",
+      "files": {
+        "template": "authelia/template.yaml",
+        "compose": "authelia/compose.yaml",
+        "env": "authelia/.env"
+      }
+    },
+    {
+      "id": "authentik",
+      "files": {
+        "template": "authentik/template.yaml",
+        "compose": "authentik/compose.yaml",
+        "env": "authentik/.env"
+      }
+    },
+    {
       "id": "caddy",
       "files": {
         "template": "caddy/template.yaml",
@@ -17,10 +41,91 @@
       }
     },
     {
+      "id": "calcom",
+      "files": {
+        "template": "calcom/template.yaml",
+        "compose": "calcom/compose.yaml",
+        "env": "calcom/.env"
+      }
+    },
+    {
+      "id": "excalidraw",
+      "files": {
+        "template": "excalidraw/template.yaml",
+        "compose": "excalidraw/compose.yaml"
+      }
+    },
+    {
+      "id": "filebrowser",
+      "files": {
+        "template": "filebrowser/template.yaml",
+        "compose": "filebrowser/compose.yaml"
+      }
+    },
+    {
+      "id": "firefly-iii",
+      "files": {
+        "template": "firefly-iii/template.yaml",
+        "compose": "firefly-iii/compose.yaml",
+        "env": "firefly-iii/.env"
+      }
+    },
+    {
+      "id": "forgejo",
+      "files": {
+        "template": "forgejo/template.yaml",
+        "compose": "forgejo/compose.yaml"
+      }
+    },
+    {
+      "id": "freshrss",
+      "files": {
+        "template": "freshrss/template.yaml",
+        "compose": "freshrss/compose.yaml"
+      }
+    },
+    {
+      "id": "garage",
+      "files": {
+        "template": "garage/template.yaml",
+        "compose": "garage/compose.yaml",
+        "env": "garage/.env"
+      }
+    },
+    {
       "id": "gitea",
       "files": {
         "template": "gitea/template.yaml",
         "compose": "gitea/compose.yaml"
+      }
+    },
+    {
+      "id": "homebox",
+      "files": {
+        "template": "homebox/template.yaml",
+        "compose": "homebox/compose.yaml"
+      }
+    },
+    {
+      "id": "immich",
+      "files": {
+        "template": "immich/template.yaml",
+        "compose": "immich/compose.yaml",
+        "env": "immich/.env"
+      }
+    },
+    {
+      "id": "it-tools",
+      "files": {
+        "template": "it-tools/template.yaml",
+        "compose": "it-tools/compose.yaml"
+      }
+    },
+    {
+      "id": "jellyfin",
+      "files": {
+        "template": "jellyfin/template.yaml",
+        "compose": "jellyfin/compose.yaml"
       }
     },
     {
@@ -32,11 +137,155 @@
       }
     },
     {
+      "id": "memos",
+      "files": {
+        "template": "memos/template.yaml",
+        "compose": "memos/compose.yaml"
+      }
+    },
+    {
+      "id": "miniflux",
+      "files": {
+        "template": "miniflux/template.yaml",
+        "compose": "miniflux/compose.yaml",
+        "env": "miniflux/.env"
+      }
+    },
+    {
+      "id": "n8n",
+      "files": {
+        "template": "n8n/template.yaml",
+        "compose": "n8n/compose.yaml",
+        "env": "n8n/.env"
+      }
+    },
+    {
+      "id": "navidrome",
+      "files": {
+        "template": "navidrome/template.yaml",
+        "compose": "navidrome/compose.yaml"
+      }
+    },
+    {
+      "id": "nginx-proxy-manager",
+      "files": {
+        "template": "nginx-proxy-manager/template.yaml",
+        "compose": "nginx-proxy-manager/compose.yaml"
+      }
+    },
+    {
+      "id": "ntfy",
+      "files": {
+        "template": "ntfy/template.yaml",
+        "compose": "ntfy/compose.yaml"
+      }
+    },
+    {
+      "id": "open-webui",
+      "files": {
+        "template": "open-webui/template.yaml",
+        "compose": "open-webui/compose.yaml",
+        "env": "open-webui/.env"
+      }
+    },
+    {
+      "id": "openspeedtest",
+      "files": {
+        "template": "openspeedtest/template.yaml",
+        "compose": "openspeedtest/compose.yaml"
+      }
+    },
+    {
+      "id": "outline",
+      "files": {
+        "template": "outline/template.yaml",
+        "compose": "outline/compose.yaml",
+        "env": "outline/.env"
+      }
+    },
+    {
+      "id": "paperless-ngx",
+      "files": {
+        "template": "paperless-ngx/template.yaml",
+        "compose": "paperless-ngx/compose.yaml",
+        "env": "paperless-ngx/.env"
+      }
+    },
+    {
+      "id": "pihole",
+      "files": {
+        "template": "pihole/template.yaml",
+        "compose": "pihole/compose.yaml",
+        "env": "pihole/.env"
+      }
+    },
+    {
+      "id": "plausible",
+      "files": {
+        "template": "plausible/template.yaml",
+        "compose": "plausible/compose.yaml",
+        "env": "plausible/.env"
+      }
+    },
+    {
+      "id": "pocket-id",
+      "files": {
+        "template": "pocket-id/template.yaml",
+        "compose": "pocket-id/compose.yaml",
+        "env": "pocket-id/.env"
+      }
+    },
+    {
       "id": "postgres",
       "files": {
         "template": "postgres/template.yaml",
         "compose": "postgres/compose.yaml",
         "env": "postgres/.env"
+      }
+    },
+    {
+      "id": "seafile",
+      "files": {
+        "template": "seafile/template.yaml",
+        "compose": "seafile/compose.yaml",
+        "env": "seafile/.env"
+      }
+    },
+    {
+      "id": "searxng",
+      "files": {
+        "template": "searxng/template.yaml",
+        "compose": "searxng/compose.yaml",
+        "env": "searxng/.env"
+      }
+    },
+    {
+      "id": "stirling-pdf",
+      "files": {
+        "template": "stirling-pdf/template.yaml",
+        "compose": "stirling-pdf/compose.yaml"
+      }
+    },
+    {
+      "id": "syncthing",
+      "files": {
+        "template": "syncthing/template.yaml",
+        "compose": "syncthing/compose.yaml"
+      }
+    },
+    {
+      "id": "traefik",
+      "files": {
+        "template": "traefik/template.yaml",
+        "compose": "traefik/compose.yaml"
+      }
+    },
+    {
+      "id": "umami",
+      "files": {
+        "template": "umami/template.yaml",
+        "compose": "umami/compose.yaml",
+        "env": "umami/.env"
       }
     },
     {
@@ -53,6 +302,28 @@
         "template": "vaultwarden/template.yaml",
         "compose": "vaultwarden/compose.yaml",
         "env": "vaultwarden/.env"
+      }
+    },
+    {
+      "id": "vikunja",
+      "files": {
+        "template": "vikunja/template.yaml",
+        "compose": "vikunja/compose.yaml",
+        "env": "vikunja/.env"
+      }
+    },
+    {
+      "id": "wallos",
+      "files": {
+        "template": "wallos/template.yaml",
+        "compose": "wallos/compose.yaml"
+      }
+    },
+    {
+      "id": "wg-easy",
+      "files": {
+        "template": "wg-easy/template.yaml",
+        "compose": "wg-easy/compose.yaml"
       }
     },
     {

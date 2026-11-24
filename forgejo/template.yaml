@@ -1,0 +1,28 @@
+id: forgejo
+name: Forgejo
+version: "1"
+description: Community-governed lightweight Git forge with pull requests, packages and Actions CI.
+category: Development
+website: https://forgejo.org
+notes: |
+  Open ${APP_URL} and finish the initial setup screen (SQLite is preselected and stored in the forgejo-data volume).
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:3002
+    required: true
+  - name: DOMAIN
+    label: Server domain
+    default: localhost
+    required: true
+    pattern: "[A-Za-z0-9.-]{1,253}"
+  - name: HTTP_PORT
+    label: Web port
+    default: "3002"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: SSH_PORT
+    label: SSH clone port
+    default: "2224"
+    required: true
+    pattern: "[0-9]{1,5}"

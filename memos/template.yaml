@@ -1,0 +1,18 @@
+id: memos
+name: Memos
+version: "1"
+description: Lightweight, privacy-first Markdown note-taking service using SQLite.
+category: Productivity
+website: https://www.usememos.com
+notes: |
+  Open ${APP_URL} to create your account and start writing notes.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:5230
+    required: true
+  - name: PORT
+    label: Host port
+    default: "5230"
+    required: true
+    pattern: "[0-9]{1,5}"

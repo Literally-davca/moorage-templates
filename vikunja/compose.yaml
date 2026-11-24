@@ -1,0 +1,20 @@
+services:
+  vikunja:
+    image: vikunja/vikunja:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      VIKUNJA_SERVICE_PUBLICURL: ${APP_URL}
+      VIKUNJA_SERVICE_JWTSECRET: ${JWT_SECRET}
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+    ports:
+      - "127.0.0.1:${PORT}:3456"
+    volumes:
+      - vikunja-files:/app/vikunja/files
+      - vikunja-db:/db
+
+volumes:
+  vikunja-files:
+  vikunja-db:

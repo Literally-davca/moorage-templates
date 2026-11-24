@@ -1,0 +1,22 @@
+id: wallos
+name: Wallos
+version: "1"
+description: Open-source personal subscription tracker with renewal notifications and stats.
+category: Finance
+website: https://wallosapp.com
+notes: |
+  Open ${APP_URL} to create the first user account.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8282
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8282"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

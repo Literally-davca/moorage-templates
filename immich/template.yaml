@@ -1,0 +1,28 @@
+id: immich
+name: Immich
+version: "1"
+description: Self-hosted photo and video backup solution with mobile apps and machine learning search.
+category: Media
+website: https://immich.app
+notes: |
+  Open ${APP_URL} to create the admin account, then point the Immich mobile app at ${APP_URL}/api.
+  Database credentials are stored in the stack's .env file.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:2283
+    required: true
+  - name: PORT
+    label: Host port
+    default: "2283"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: GEN_DB_PASSWORD
+    label: Database password
+    secret: true
+    generate: password
+    required: true

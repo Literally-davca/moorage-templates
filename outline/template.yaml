@@ -1,0 +1,33 @@
+id: outline
+name: Outline
+version: "1"
+description: Fast, collaborative knowledge base and wiki built for Markdown and OIDC sign-in.
+category: Productivity
+website: https://www.getoutline.com
+notes: |
+  Outline signs users in via an OIDC provider (such as Pocket ID or Authentik) configured in its .env variables.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:3005
+    required: true
+  - name: PORT
+    label: Host port
+    default: "3005"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: GEN_SECRET_A
+    label: Secret key seed A
+    secret: true
+    generate: hex32
+    required: true
+  - name: GEN_SECRET_B
+    label: Secret key seed B
+    secret: true
+    generate: hex32
+    required: true
+  - name: GEN_DB_PASSWORD
+    label: Database password
+    secret: true
+    generate: password
+    required: true

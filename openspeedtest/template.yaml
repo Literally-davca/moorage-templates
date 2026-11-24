@@ -1,0 +1,18 @@
+id: openspeedtest
+name: OpenSpeedTest
+version: "1"
+description: HTML5 network speed test server for measuring LAN, Wi-Fi and VPN throughput.
+category: Networking
+website: https://openspeedtest.com
+notes: |
+  Open ${APP_URL} from any device on your LAN or Tailscale network to test speed to this host.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:3040
+    required: true
+  - name: PORT
+    label: Host port
+    default: "3040"
+    required: true
+    pattern: "[0-9]{1,5}"

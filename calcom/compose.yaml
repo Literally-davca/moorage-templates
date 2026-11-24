@@ -1,0 +1,29 @@
+services:
+  calcom:
+    image: calcom/cal.com:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}
+    environment:
+      NEXT_PUBLIC_WEBAPP_URL: ${APP_URL}
+      DATABASE_URL: postgresql://calcom:${DB_PASSWORD}@postgres:5432/calcom
+      DATABASE_DIRECT_URL: postgresql://calcom:${DB_PASSWORD}@postgres:5432/calcom
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      CALENDSO_ENCRYPTION_KEY: ${CALENDSO_ENCRYPTION_KEY}
+    ports:
+      - "127.0.0.1:${PORT}:3000"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: calcom
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: calcom
+    volumes:
+      - calcom-pgdata:/var/lib/postgresql/data
+
+volumes:
+  calcom-pgdata:
