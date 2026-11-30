@@ -6,6 +6,7 @@ category: Networking
 website: https://pi-hole.net
 notes: |
   Admin UI is on port ${WEB_PORT}/admin (password in .env as WEBPASSWORD).
+  Bound to 127.0.0.1:${WEB_PORT} for reverse proxy access; on LAN/Pi without a proxy, remove the 127.0.0.1 prefix in compose.yaml or attach a domain.
   If systemd-resolved occupies port 53 on the host, disable its stub listener first.
 variables:
   - name: WEB_PORT

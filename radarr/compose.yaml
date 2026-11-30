@@ -1,0 +1,21 @@
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${PORT}
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:${PORT}:7878"
+    volumes:
+      - radarr-config:/config
+      - radarr-movies:/movies
+      - radarr-downloads:/downloads
+
+volumes:
+  radarr-config:
+  radarr-movies:
+  radarr-downloads:

@@ -1,0 +1,20 @@
+id: esphome
+name: ESPHome
+version: "1"
+description: Manage and flash ESP8266/ESP32 microcontrollers over YAML configurations for Home Assistant.
+category: Automation
+website: https://esphome.io
+sidecarFor:
+  - homeassistant
+notes: |
+  Open http://localhost:${PORT} (bound to 127.0.0.1 by default; change ports for LAN access or add network_mode: host for mDNS pings).
+variables:
+  - name: PORT
+    label: Web UI port
+    default: "6052"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

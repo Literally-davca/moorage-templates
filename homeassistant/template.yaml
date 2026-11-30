@@ -1,0 +1,14 @@
+id: homeassistant
+name: Home Assistant
+version: "1"
+description: Open-source home automation platform focused on local control and privacy.
+category: Automation
+website: https://www.home-assistant.io
+notes: |
+  Uses network_mode: host for mDNS, UPnP, Matter and local device discovery.
+  Open http://localhost:8123 (or http://<host-ip>:8123 on LAN) to finish onboarding.
+variables:
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

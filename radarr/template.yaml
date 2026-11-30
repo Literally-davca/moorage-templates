@@ -1,0 +1,33 @@
+id: radarr
+name: Radarr
+version: "1"
+description: Automated movie collection manager for Usenet and BitTorrent.
+category: Media
+website: https://radarr.video
+sidecarFor:
+  - jellyfin
+  - plex
+notes: |
+  Open http://localhost:${PORT} (bound to 127.0.0.1 by default; remove 127.0.0.1: for direct LAN access).
+  Replace named volumes with shared host paths if sharing media/downloads folders with your player and download client.
+  arm64 manifest on lscr.io was unverified during catalog generation due to registry rate limits; confirm image architecture before deploying on ARM.
+variables:
+  - name: PORT
+    label: Web UI port
+    default: "7878"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: PUID
+    label: User ID (PUID)
+    default: "1000"
+    required: true
+    pattern: "[0-9]{1,6}"
+  - name: PGID
+    label: Group ID (PGID)
+    default: "1000"
+    required: true
+    pattern: "[0-9]{1,6}"

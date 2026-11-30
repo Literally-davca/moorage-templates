@@ -1,0 +1,20 @@
+services:
+  adguardhome:
+    image: adguard/adguardhome:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${WEB_PORT}
+    environment:
+      TZ: ${TZ}
+    ports:
+      - "${DNS_PORT}:53/tcp"
+      - "${DNS_PORT}:53/udp"
+      - "127.0.0.1:${SETUP_PORT}:3000/tcp"
+      - "127.0.0.1:${WEB_PORT}:80/tcp"
+    volumes:
+      - adguard-work:/opt/adguardhome/work
+      - adguard-conf:/opt/adguardhome/conf
+
+volumes:
+  adguard-work:
+  adguard-conf:

@@ -1,0 +1,15 @@
+services:
+  jellyseerr:
+    image: fallenbagel/jellyseerr:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${PORT}
+    environment:
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:${PORT}:5055"
+    volumes:
+      - jellyseerr-config:/app/config
+
+volumes:
+  jellyseerr-config:

@@ -1,0 +1,42 @@
+id: qbittorrent
+name: qBittorrent
+version: "1"
+description: BitTorrent client with a web interface and RSS automation support.
+category: Media
+website: https://www.qbittorrent.org
+sidecarFor:
+  - jellyfin
+  - plex
+setup:
+  - service: qbittorrent
+    label: Temporary password
+    pattern: "(?i)temporary password[^:]*:\\s*(\\S+)"
+notes: |
+  Open http://localhost:${WEBUI_PORT} (bound to 127.0.0.1 by default; remove 127.0.0.1: for direct LAN access).
+  On first boot qBittorrent prints a temporary admin password in the container logs; Moorage detects it on the stack overview page.
+  arm64 manifest on lscr.io was unverified during catalog generation due to registry rate limits; confirm image architecture before deploying on ARM.
+variables:
+  - name: WEBUI_PORT
+    label: Web UI port
+    default: "8080"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: PORT
+    label: BitTorrent peer port
+    default: "6881"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: PUID
+    label: User ID (PUID)
+    default: "1000"
+    required: true
+    pattern: "[0-9]{1,6}"
+  - name: PGID
+    label: Group ID (PGID)
+    default: "1000"
+    required: true
+    pattern: "[0-9]{1,6}"

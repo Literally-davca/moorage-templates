@@ -1,0 +1,18 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${PORT}
+    environment:
+      TZ: ${TZ}
+      HOMEPAGE_ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      HOMEPAGE_VAR_MOORAGE_URL: ${MOORAGE_URL}
+      HOMEPAGE_VAR_MOORAGE_TOKEN: ${MOORAGE_WIDGET_TOKEN}
+    ports:
+      - "127.0.0.1:${PORT}:3000"
+    volumes:
+      - homepage-config:/app/config
+
+volumes:
+  homepage-config:

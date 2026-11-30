@@ -1,0 +1,30 @@
+id: adguard-home
+name: AdGuard Home
+version: "1"
+description: Network-wide DNS server for blocking ads, trackers and telemetry with a built-in web UI.
+category: Networking
+website: https://adguard.com/en/adguard-home/overview.html
+notes: |
+  On first run, open port ${SETUP_PORT} to complete the initial setup wizard, then manage on port ${WEB_PORT}.
+  Web ports are bound to 127.0.0.1 by default (for reverse proxy); on LAN/Pi without a proxy, change ports in compose.yaml or attach a domain.
+  If systemd-resolved occupies port 53 on the host, disable its stub listener first.
+variables:
+  - name: WEB_PORT
+    label: Web UI port
+    default: "8083"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: SETUP_PORT
+    label: Initial setup wizard port
+    default: "3000"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: DNS_PORT
+    label: DNS port
+    default: "53"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

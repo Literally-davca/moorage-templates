@@ -1,0 +1,20 @@
+id: node-red
+name: Node-RED
+version: "1"
+description: Flow-based low-code automation builder often paired with Home Assistant and MQTT.
+category: Automation
+website: https://nodered.org
+sidecarFor:
+  - homeassistant
+notes: |
+  Open http://localhost:${PORT} (bound to 127.0.0.1 by default; remove 127.0.0.1: for direct LAN access).
+variables:
+  - name: PORT
+    label: Editor port
+    default: "1880"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

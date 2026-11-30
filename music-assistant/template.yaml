@@ -1,0 +1,14 @@
+id: music-assistant
+name: Music Assistant
+version: "1"
+description: Multi-room music server connecting local libraries and streaming providers to Home Assistant and LAN players.
+category: Media
+website: https://music-assistant.io
+notes: |
+  Uses network_mode: host for mDNS, AirPlay, Chromecast, Sonos and Slimproto speaker discovery on your LAN.
+  Open http://localhost:8095 (or http://<host-ip>:8095 on LAN).
+variables:
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

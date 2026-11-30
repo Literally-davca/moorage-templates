@@ -1,0 +1,50 @@
+id: homepage
+name: Homepage
+version: "1"
+description: Fast, customizable application dashboard with service integrations and a pre-wired Moorage widget.
+category: Utilities
+website: https://gethomepage.dev
+notes: |
+  Pre-configured with HOMEPAGE_VAR_MOORAGE_URL and HOMEPAGE_VAR_MOORAGE_TOKEN in .env.
+  Create a Widget token in Moorage (Settings -> Integrations) and paste this into /app/config/services.yaml:
+  - Moorage:
+      href: "{{HOMEPAGE_VAR_MOORAGE_URL}}"
+      description: Docker Compose stacks
+      widget:
+        type: customapi
+        url: "{{HOMEPAGE_VAR_MOORAGE_URL}}/api/integrations/summary"
+        headers:
+          Authorization: "Bearer {{HOMEPAGE_VAR_MOORAGE_TOKEN}}"
+        mappings:
+          - field: summary.stacksRunning
+            label: Running
+          - field: summary.stacksTotal
+            label: Stacks
+          - field: summary.updatesAvailable
+            label: Updates
+          - field: summary.checksDown
+            label: Alerts
+  Bound to 127.0.0.1:${PORT} for reverse proxy access; change ports in compose.yaml if opening directly on LAN.
+variables:
+  - name: PORT
+    label: Web UI port
+    default: "3000"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: ALLOWED_HOSTS
+    label: Allowed hosts
+    default: localhost:3000,127.0.0.1:3000
+    required: true
+  - name: MOORAGE_URL
+    label: Moorage URL
+    default: http://host.docker.internal:8080
+    required: true
+  - name: MOORAGE_WIDGET_TOKEN
+    label: Moorage widget token
+    description: Generated in Moorage Settings -> Integrations (can be pasted into .env later).
+    secret: true
+    required: false
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

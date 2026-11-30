@@ -1,0 +1,32 @@
+id: prowlarr
+name: Prowlarr
+version: "1"
+description: Indexer manager and proxy integrating trackers cleanly with Sonarr and Radarr.
+category: Media
+website: https://prowlarr.com
+sidecarFor:
+  - jellyfin
+  - plex
+notes: |
+  Open http://localhost:${PORT} (bound to 127.0.0.1 by default; remove 127.0.0.1: for direct LAN access).
+  arm64 manifest on lscr.io was unverified during catalog generation due to registry rate limits; confirm image architecture before deploying on ARM.
+variables:
+  - name: PORT
+    label: Web UI port
+    default: "9696"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: PUID
+    label: User ID (PUID)
+    default: "1000"
+    required: true
+    pattern: "[0-9]{1,6}"
+  - name: PGID
+    label: Group ID (PGID)
+    default: "1000"
+    required: true
+    pattern: "[0-9]{1,6}"

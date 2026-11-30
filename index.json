@@ -10,6 +10,13 @@
       }
     },
     {
+      "id": "adguard-home",
+      "files": {
+        "template": "adguard-home/template.yaml",
+        "compose": "adguard-home/compose.yaml"
+      }
+    },
+    {
       "id": "affine",
       "files": {
         "template": "affine/template.yaml",
@@ -46,6 +53,13 @@
         "template": "calcom/template.yaml",
         "compose": "calcom/compose.yaml",
         "env": "calcom/.env"
+      }
+    },
+    {
+      "id": "esphome",
+      "files": {
+        "template": "esphome/template.yaml",
+        "compose": "esphome/compose.yaml"
       }
     },
     {
@@ -100,10 +114,25 @@
       }
     },
     {
+      "id": "homeassistant",
+      "files": {
+        "template": "homeassistant/template.yaml",
+        "compose": "homeassistant/compose.yaml"
+      }
+    },
+    {
       "id": "homebox",
       "files": {
         "template": "homebox/template.yaml",
         "compose": "homebox/compose.yaml"
+      }
+    },
+    {
+      "id": "homepage",
+      "files": {
+        "template": "homepage/template.yaml",
+        "compose": "homepage/compose.yaml",
+        "env": "homepage/.env"
       }
     },
     {
@@ -126,6 +155,13 @@
       "files": {
         "template": "jellyfin/template.yaml",
         "compose": "jellyfin/compose.yaml"
+      }
+    },
+    {
+      "id": "jellyseerr",
+      "files": {
+        "template": "jellyseerr/template.yaml",
+        "compose": "jellyseerr/compose.yaml"
       }
     },
     {
@@ -152,6 +188,20 @@
       }
     },
     {
+      "id": "mosquitto",
+      "files": {
+        "template": "mosquitto/template.yaml",
+        "compose": "mosquitto/compose.yaml"
+      }
+    },
+    {
+      "id": "music-assistant",
+      "files": {
+        "template": "music-assistant/template.yaml",
+        "compose": "music-assistant/compose.yaml"
+      }
+    },
+    {
       "id": "n8n",
       "files": {
         "template": "n8n/template.yaml",
@@ -167,10 +217,25 @@
       }
     },
     {
+      "id": "nextcloud",
+      "files": {
+        "template": "nextcloud/template.yaml",
+        "compose": "nextcloud/compose.yaml",
+        "env": "nextcloud/.env"
+      }
+    },
+    {
       "id": "nginx-proxy-manager",
       "files": {
         "template": "nginx-proxy-manager/template.yaml",
         "compose": "nginx-proxy-manager/compose.yaml"
+      }
+    },
+    {
+      "id": "node-red",
+      "files": {
+        "template": "node-red/template.yaml",
+        "compose": "node-red/compose.yaml"
       }
     },
     {
@@ -228,6 +293,14 @@
       }
     },
     {
+      "id": "plex",
+      "files": {
+        "template": "plex/template.yaml",
+        "compose": "plex/compose.yaml",
+        "env": "plex/.env"
+      }
+    },
+    {
       "id": "pocket-id",
       "files": {
         "template": "pocket-id/template.yaml",
@@ -241,6 +314,27 @@
         "template": "postgres/template.yaml",
         "compose": "postgres/compose.yaml",
         "env": "postgres/.env"
+      }
+    },
+    {
+      "id": "prowlarr",
+      "files": {
+        "template": "prowlarr/template.yaml",
+        "compose": "prowlarr/compose.yaml"
+      }
+    },
+    {
+      "id": "qbittorrent",
+      "files": {
+        "template": "qbittorrent/template.yaml",
+        "compose": "qbittorrent/compose.yaml"
+      }
+    },
+    {
+      "id": "radarr",
+      "files": {
+        "template": "radarr/template.yaml",
+        "compose": "radarr/compose.yaml"
       }
     },
     {
@@ -260,6 +354,13 @@
       }
     },
     {
+      "id": "sonarr",
+      "files": {
+        "template": "sonarr/template.yaml",
+        "compose": "sonarr/compose.yaml"
+      }
+    },
+    {
       "id": "stirling-pdf",
       "files": {
         "template": "stirling-pdf/template.yaml",
@@ -271,6 +372,13 @@
       "files": {
         "template": "syncthing/template.yaml",
         "compose": "syncthing/compose.yaml"
+      }
+    },
+    {
+      "id": "tautulli",
+      "files": {
+        "template": "tautulli/template.yaml",
+        "compose": "tautulli/compose.yaml"
       }
     },
     {
@@ -331,6 +439,13 @@
       "files": {
         "template": "whoami/template.yaml",
         "compose": "whoami/compose.yaml"
+      }
+    },
+    {
+      "id": "zigbee2mqtt",
+      "files": {
+        "template": "zigbee2mqtt/template.yaml",
+        "compose": "zigbee2mqtt/compose.yaml"
       }
     }
   ]

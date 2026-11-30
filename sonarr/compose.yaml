@@ -1,0 +1,21 @@
+services:
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${PORT}
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:${PORT}:8989"
+    volumes:
+      - sonarr-config:/config
+      - sonarr-tv:/tv
+      - sonarr-downloads:/downloads
+
+volumes:
+  sonarr-config:
+  sonarr-tv:
+  sonarr-downloads:

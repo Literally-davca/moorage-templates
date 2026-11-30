@@ -17,11 +17,16 @@ Moorage fetches `index.json` daily and caches templates locally. You always revi
 
 Each template lives in its own top-level folder (`^[a-z0-9][a-z0-9_-]{0,62}$`):
 
-- `template.yaml` – metadata (`id`, `name`, `version`, `description`, `category`, `website`, `notes`, `variables`)
+- `template.yaml` – metadata (`id`, `name`, `version`, `description`, `category`, `website`, `notes`, optional `sidecarFor`, optional `setup`, `variables`)
 - `compose.yaml` – Docker Compose file with `${VAR}` placeholders
 - `.env` (optional) – default environment template
 
 Allowed `generate` types for variables: `password`, `hex32`, `uuid`.
+
+Optional `template.yaml` fields:
+
+- `sidecarFor` (`[id, ...]`) – attaches this stack on deploy to a chosen main stack's external `<stack>_default` network and records a manual dependency in Moorage.
+- `setup` (`[{service, label, pattern}]`) – RE2 regex with a single capturing group matching a first-run code or password in live container logs.
 
 ## Validating & Updating `index.json`
 

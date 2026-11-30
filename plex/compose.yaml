@@ -1,0 +1,21 @@
+services:
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: ${APP_URL}/web
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      VERSION: docker
+      PLEX_CLAIM: ${PLEX_CLAIM}
+    ports:
+      - "127.0.0.1:${PORT}:32400"
+    volumes:
+      - plex-config:/config
+      - plex-media:/media
+
+volumes:
+  plex-config:
+  plex-media:

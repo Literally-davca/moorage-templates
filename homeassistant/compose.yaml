@@ -1,0 +1,14 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    network_mode: host
+    labels:
+      moorage.url: http://localhost:8123
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - homeassistant-config:/config
+
+volumes:
+  homeassistant-config:

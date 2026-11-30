@@ -1,0 +1,17 @@
+services:
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${PORT}
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:${PORT}:9696"
+    volumes:
+      - prowlarr-config:/config
+
+volumes:
+  prowlarr-config:

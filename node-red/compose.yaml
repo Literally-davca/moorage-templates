@@ -1,0 +1,15 @@
+services:
+  nodered:
+    image: nodered/node-red:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${PORT}
+    environment:
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:${PORT}:1880"
+    volumes:
+      - nodered-data:/data
+
+volumes:
+  nodered-data:

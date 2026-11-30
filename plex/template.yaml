@@ -1,0 +1,39 @@
+id: plex
+name: Plex Media Server
+version: "1"
+description: Organize and stream personal movies, TV shows, photos and music to any device.
+category: Media
+website: https://www.plex.tv
+notes: |
+  Open ${APP_URL}/web to claim and set up your server.
+  If you set PLEX_CLAIM from plex.tv/claim, deploy within 4 minutes before the claim token expires.
+  Web port ${PORT} is bound to 127.0.0.1 by default (for reverse proxy); on LAN/Pi without a proxy, remove 127.0.0.1: or publish via Domain.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:32400
+    required: true
+  - name: PORT
+    label: Web UI port
+    default: "32400"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: PUID
+    label: User ID (PUID)
+    default: "1000"
+    required: true
+    pattern: "[0-9]{1,6}"
+  - name: PGID
+    label: Group ID (PGID)
+    default: "1000"
+    required: true
+    pattern: "[0-9]{1,6}"
+  - name: PLEX_CLAIM
+    label: Plex claim token
+    description: Optional claim token from https://www.plex.tv/claim/ (valid for 4 minutes).
+    secret: true
+    required: false

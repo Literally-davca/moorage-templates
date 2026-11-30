@@ -1,0 +1,15 @@
+services:
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${PORT}
+    environment:
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:${PORT}:8080"
+    volumes:
+      - zigbee2mqtt-data:/app/data
+
+volumes:
+  zigbee2mqtt-data:

@@ -1,0 +1,22 @@
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${WEBUI_PORT}
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      WEBUI_PORT: ${WEBUI_PORT}
+    ports:
+      - "127.0.0.1:${WEBUI_PORT}:${WEBUI_PORT}"
+      - "${PORT}:6881"
+      - "${PORT}:6881/udp"
+    volumes:
+      - qbittorrent-config:/config
+      - qbittorrent-downloads:/downloads
+
+volumes:
+  qbittorrent-config:
+  qbittorrent-downloads:

@@ -1,0 +1,21 @@
+id: zigbee2mqtt
+name: Zigbee2MQTT
+version: "1"
+description: Bridge Zigbee devices to MQTT for Home Assistant without proprietary vendor hubs.
+category: Automation
+website: https://www.zigbee2mqtt.io
+sidecarFor:
+  - homeassistant
+notes: |
+  Open http://localhost:${PORT} (bound to 127.0.0.1 by default; remove 127.0.0.1: for direct LAN access).
+  Map your Zigbee USB coordinator under devices: in compose.yaml (e.g. /dev/ttyUSB0 or /dev/serial/by-id/...).
+variables:
+  - name: PORT
+    label: Web UI port
+    default: "8080"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

@@ -1,0 +1,43 @@
+id: nextcloud
+name: Nextcloud
+version: "1"
+description: Self-hosted productivity and file sync platform with MariaDB, Valkey cache and background cron.
+category: Storage
+website: https://nextcloud.com
+notes: |
+  Open ${APP_URL} and sign in with ${ADMIN_USER} (passwords are stored in .env).
+  Bound to 127.0.0.1:${PORT} for reverse proxy access; on LAN/Pi without a proxy, expose ${PORT}:80 directly or attach a domain.
+variables:
+  - name: APP_URL
+    label: Public URL
+    default: http://localhost:8088
+    required: true
+  - name: PORT
+    label: Host port
+    default: "8088"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true
+  - name: ADMIN_USER
+    label: Admin username
+    default: admin
+    required: true
+    pattern: "[A-Za-z0-9_.-]{1,64}"
+  - name: GEN_ADMIN_PASSWORD
+    label: Admin password
+    secret: true
+    generate: password
+    required: true
+  - name: GEN_DB_PASSWORD
+    label: Database password
+    secret: true
+    generate: password
+    required: true
+  - name: GEN_MYSQL_ROOT_PASSWORD
+    label: MariaDB root password
+    secret: true
+    generate: password
+    required: true

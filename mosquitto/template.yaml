@@ -1,0 +1,22 @@
+id: mosquitto
+name: Eclipse Mosquitto (MQTT)
+version: "1"
+description: Lightweight MQTT message broker for smart-home sensors and Home Assistant discovery.
+category: Automation
+website: https://mosquitto.org
+sidecarFor:
+  - homeassistant
+notes: |
+  Provides MQTT on port ${PORT} (and WebSockets on ${WS_PORT}).
+  Edit mosquitto.conf inside mosquitto-config to configure authentication or allow_anonymous if needed.
+variables:
+  - name: PORT
+    label: MQTT port
+    default: "1883"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: WS_PORT
+    label: WebSockets port
+    default: "9001"
+    required: true
+    pattern: "[0-9]{1,5}"

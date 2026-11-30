@@ -1,0 +1,15 @@
+services:
+  esphome:
+    image: ghcr.io/esphome/esphome:stable
+    restart: unless-stopped
+    labels:
+      moorage.url: http://localhost:${PORT}
+    environment:
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:${PORT}:6052"
+    volumes:
+      - esphome-config:/config
+
+volumes:
+  esphome-config:

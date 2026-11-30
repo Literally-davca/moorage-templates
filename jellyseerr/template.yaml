@@ -1,0 +1,21 @@
+id: jellyseerr
+name: Jellyseerr
+version: "1"
+description: Media request and discovery portal supporting both Jellyfin and Plex libraries.
+category: Media
+website: https://docs.jellyseerr.dev
+sidecarFor:
+  - jellyfin
+  - plex
+notes: |
+  Open http://localhost:${PORT} (bound to 127.0.0.1 by default; remove 127.0.0.1: for direct LAN access) and point it at http://jellyfin:8096 or http://plex:32400.
+variables:
+  - name: PORT
+    label: Web UI port
+    default: "5055"
+    required: true
+    pattern: "[0-9]{1,5}"
+  - name: TZ
+    label: Time zone
+    default: Europe/Prague
+    required: true

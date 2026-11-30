@@ -1,0 +1,14 @@
+services:
+  music-assistant:
+    image: ghcr.io/music-assistant/server:latest
+    restart: unless-stopped
+    network_mode: host
+    labels:
+      moorage.url: http://localhost:8095
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - music-assistant-data:/data
+
+volumes:
+  music-assistant-data:
