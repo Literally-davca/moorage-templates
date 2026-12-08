@@ -1,0 +1,15 @@
+[
+  {
+    "id": "media",
+    "name": "Media",
+    "description": "Jellyfin with Jellyseerr, Sonarr, Radarr, Prowlarr and qBittorrent, each as its own stack on Jellyfin's network.",
+    "templates": [
+      "jellyfin",
+      "jellyseerr",
+      "sonarr",
+      "radarr",
+      "prowlarr",
+      "qbittorrent"
+    ]
+  }
+]

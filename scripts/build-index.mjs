@@ -60,6 +60,16 @@ const index = {
   templates: entries,
 };
 
+// sets.json: groups of templates deployed in one go; the first member provides the network.
+const sets = JSON.parse(readFileSync(join(root, 'sets.json'), 'utf8'));
+for (const s of sets) {
+  if (!idPattern.test(s.id) || !s.name || !(s.templates?.length >= 2)) throw new Error(`sets.json: bad set "${s.id}"`);
+  for (const m of s.templates) {
+    if (!entries.some((e) => e.id === m)) throw new Error(`sets.json: "${s.id}" lists unknown template "${m}"`);
+  }
+}
+index.sets = sets;
+
 const json = JSON.stringify(index, null, 2) + '\n';
 const indexPath = join(root, 'index.json');
 
